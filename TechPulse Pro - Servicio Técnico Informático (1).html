@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPulse Pro | Servicio Técnico Informático - Empresas y Domicilio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 20px !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <header class="no-print sticky top-0 z-40 bg-brand-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="w-full max-w-[1440px] mx-auto pl-3 pr-4 sm:pl-5 sm:pr-6 lg:pl-6 lg:pr-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+
+            <!-- Logo alineado a la izquierda con subtítulo debajo -->
+            <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0">
+                    <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">
+                        TechPulse<span class="text-sky-400">Pro</span>
+                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap mt-0.5">
+                        Soporte IT &amp; Sistemas
+                    </span>
+                </div>
+            </a>
+
+            <!-- Menú Escritorio -->
+            <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-300">
+                <a href="#inicio" data-nav="inicio" onclick="navigateTo('inicio'); return false;" class="nav-tab-item px-3 py-2 rounded-lg text-white bg-white/15 font-bold transition-colors whitespace-nowrap">Inicio</a>
+                <a href="#servicios" data-nav="servicios" onclick="navigateTo('servicios'); return false;" class="nav-tab-item px-3 py-2 rounded-lg hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">Servicios</a>
+                <a href="#solicitar" data-nav="solicitar" onclick="navigateTo('solicitar'); return false;" class="nav-tab-item px-3 py-2 rounded-lg hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">Solicitar Asistencia</a>
+                <a href="#seguimiento" data-nav="seguimiento" onclick="navigateTo('seguimiento'); return false;" class="nav-tab-item px-3 py-2 rounded-lg hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">Seguimiento</a>
+
+                <!-- Apartados protegidos por rol -->
+                <a href="#panel-tecnico" id="nav-link-tecnico" data-nav="panel-tecnico" onclick="navigateTo('panel-tecnico'); return false;" class="nav-tab-item hidden px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-sky-500/15 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Panel Técnico
+                </a>
+                <a href="#caja" id="nav-link-caja" data-nav="caja" onclick="navigateTo('caja'); return false;" class="nav-tab-item hidden px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-500/15 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Caja y Cierre
+                </a>
+                <a href="#administrador" id="nav-link-admin" data-nav="administrador" onclick="navigateTo('administrador'); return false;" class="nav-tab-item hidden px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-amber-500/15 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="shield-user" class="w-3.5 h-3.5"></i> Administrador
+                </a>
+            </nav>
+
+            <!-- Botones Derecha -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="nav-user-btn" type="button" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition-colors whitespace-nowrap">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span id="nav-user-label">Acceso Empleados</span>
+                </button>
+                <a href="#solicitar" onclick="navigateTo('solicitar'); return false;" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-sky-500/20 transition-all whitespace-nowrap">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Nuevo Parte
+                </a>
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white border border-slate-700" aria-label="Menú">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil / Tablet -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-brand-900 border-t border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl">
+            <a href="#inicio" onclick="navigateTo('inicio'); closeMobileMenu(); return false;" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium text-sm">Inicio</a>
+            <a href="#servicios" onclick="navigateTo('servicios'); closeMobileMenu(); return false;" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium text-sm">Servicios (Particular y Empresa)</a>
+            <a href="#solicitar" onclick="navigateTo('solicitar'); closeMobileMenu(); return false;" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium text-sm">Solicitar Asistencia</a>
+            <a href="#seguimiento" onclick="navigateTo('seguimiento'); closeMobileMenu(); return false;" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium text-sm">Seguimiento de Orden</a>
+            <a href="#panel-tecnico" id="mobile-link-tecnico" onclick="navigateTo('panel-tecnico'); closeMobileMenu(); return false;" class="hidden flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sky-300 bg-sky-500/10 font-semibold text-sm">
+                <i data-lucide="wrench" class="w-4 h-4"></i> Panel Técnico
+            </a>
+            <a href="#caja" id="mobile-link-caja" onclick="navigateTo('caja'); closeMobileMenu(); return false;" class="hidden flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-emerald-300 bg-emerald-500/10 font-semibold text-sm">
+                <i data-lucide="wallet" class="w-4 h-4"></i> Gestión de Caja y Cierre
+            </a>
+            <a href="#administrador" id="mobile-link-admin" onclick="navigateTo('administrador'); closeMobileMenu(); return false;" class="hidden flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-amber-300 bg-amber-500/10 font-semibold text-sm">
+                <i data-lucide="shield-user" class="w-4 h-4"></i> Administrador y Empleados
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== VISTAS SEPARADAS POR APARTADO ==================== -->
+    <main class="no-print min-h-[calc(100vh-140px)]">
+
+        <!-- 1. INICIO -->
+        <section id="inicio" class="app-view bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 text-white py-12 sm:py-16 lg:py-20 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Asistencia Urgente &lt; 2h • Empresas, Oficinas y Domicilios
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Soporte Informático Integral para <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">tu Hogar y tu Empresa</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Reparación de equipos a domicilio, mantenimiento preventivo corporativo, servidores, redes seguras y soporte remoto inmediato con técnicos certificados.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button type="button" onclick="navigateTo('solicitar')" class="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-sky-500/25 flex items-center gap-2 transition-all">
+                            <i data-lucide="calendar-plus" class="w-5 h-5"></i> Solicitar Técnico Ahora
+                        </button>
+                        <button type="button" onclick="navigateTo('seguimiento')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-sm sm:text-base flex items-center gap-2 transition-all">
+                            <i data-lucide="search" class="w-5 h-5 text-sky-400"></i> Consultar Mi Ticket
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">99.4%</p>
+                            <p class="text-xs text-slate-400">Incidencias resueltas</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">&lt; 45 min</p>
+                            <p class="text-xs text-slate-400">Respuesta SLA Empresa</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">+2.400</p>
+                            <p class="text-xs text-slate-400">Clientes activos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Presupuesto -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                        <div class="flex items-center justify-between mb-5">
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="calculator" class="w-5 h-5 text-sky-400"></i> Calculadora Orientativa
+                            </h2>
+                            <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300">Sin compromiso</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Tipo de Cliente</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="calc-btn-part" onclick="setCalcProfile('Particular')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition-all">Particular / Hogar</button>
+                                    <button type="button" id="calc-btn-emp" onclick="setCalcProfile('Empresa')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Empresa / PyME</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Servicio Requerido</label>
+                                <select id="calc-service" onchange="updateCalculator()" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 focus:outline-none focus:border-sky-500">
+                                    <option value="45">Diagnóstico y Reparación PC / Portátil (45€)</option>
+                                    <option value="55">Limpieza Virus, Optimización y Backup (55€)</option>
+                                    <option value="65">Configuración Red Wi-Fi / Router / Impresoras (65€)</option>
+                                    <option value="95">Mantenimiento Servidor / NAS / Firewall (95€)</option>
+                                    <option value="120">Auditoría Ciberseguridad y Copias Cloud (120€)</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Modalidad</label>
+                                    <select id="calc-modality" onchange="updateCalculator()" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3 py-2.5 focus:outline-none focus:border-sky-500">
+                                        <option value="0">Remoto / Taller (+0€)</option>
+                                        <option value="20">A Domicilio / Oficina (+20€)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Prioridad</label>
+                                    <select id="calc-urgency" onchange="updateCalculator()" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3 py-2.5 focus:outline-none focus:border-sky-500">
+                                        <option value="0">Normal 24-48h (+0€)</option>
+                                        <option value="30">Urgente &lt; 2h (+30€)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-400">Estimación Base (sin IVA)</p>
+                                    <p id="calc-total-price" class="text-2xl sm:text-3xl font-extrabold text-sky-400">45,00 €</p>
+                                </div>
+                                <button type="button" onclick="applyCalculatorToForm()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all">
+                                    Reservar Ahora
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICIOS -->
+        <section id="servicios" class="app-view hidden py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Catálogo Especializado</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Soluciones a Domicilio y Corporativas</h2>
+                    </div>
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start">
+                        <button type="button" id="tab-particulares" onclick="switchCatalogTab('particulares')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                            Hogares y Particulares
+                        </button>
+                        <button type="button" id="tab-empresas" onclick="switchCatalogTab('empresas')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                            Empresas y Oficinas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catálogo Particulares -->
+                <div id="catalog-particulares" class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-50/50">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+                            <i data-lucide="laptop" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Reparación PC y Portátiles</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Sustitución de pantallas, baterías, ampliación de memoria RAM, discos NVMe de alta velocidad y reparación de placas.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slate-900">Desde 45 €</span>
+                            <button type="button" onclick="quickSelectService('Particular', 'Reparación PC y Portátiles', 45)" class="text-xs font-bold text-sky-600 hover:text-sky-700">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-50/50">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Limpieza Virus y Puesta a Punto</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Eliminación completa de malware, ransomware, optimización de Windows/macOS y recuperación de archivos eliminados.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slate-900">Desde 55 €</span>
+                            <button type="button" onclick="quickSelectService('Particular', 'Limpieza Virus y Optimización', 55)" class="text-xs font-bold text-sky-600 hover:text-sky-700">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-50/50">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+                            <i data-lucide="wifi" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Wi-Fi Mesh y Hogar Conectado</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Eliminación de zonas sin cobertura, configuración de repetidores Mesh, impresoras inalámbricas y Smart TV.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slate-900">Desde 65 €</span>
+                            <button type="button" onclick="quickSelectService('Particular', 'Configuración Wi-Fi y Periféricos', 65)" class="text-xs font-bold text-sky-600 hover:text-sky-700">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catálogo Empresas -->
+                <div id="catalog-empresas" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-900 text-white">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
+                            <i data-lucide="server" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Servidores, NAS y Redes VLAN</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">Administración de Windows Server, Linux, almacenamiento NAS Synology/QNAP, cableado estructurado y VPN corporativa.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-sky-400">Desde 95 €</span>
+                            <button type="button" onclick="quickSelectService('Empresa', 'Mantenimiento Servidores y Redes', 95)" class="text-xs font-bold text-sky-400 hover:text-sky-300">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-900 text-white">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="lock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Ciberseguridad y Backups 3-2-1</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">Protección endpoint EDR, cortafuegos perimetrales, copias inmutables en la nube y cumplimiento RGPD/ENS.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-emerald-400">Desde 120 €</span>
+                            <button type="button" onclick="quickSelectService('Empresa', 'Ciberseguridad y Backups Cloud', 120)" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 p-6 hover:border-sky-400 hover:shadow-lg transition-all bg-slate-900 text-white">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Mantenimiento Integral SLA</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">Bolsas de horas o tarifa plana mensual con soporte remoto ilimitado, asistencia presencial prioritaria y Microsoft 365.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-amber-400">Desde 150 €/mes</span>
+                            <button type="button" onclick="quickSelectService('Empresa', 'Contrato Mantenimiento SLA', 150)" class="text-xs font-bold text-amber-400 hover:text-amber-300">Solicitar &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SOLICITAR ASISTENCIA -->
+        <section id="solicitar" class="app-view hidden py-12 sm:py-16 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Nuevo Parte de Asistencia</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Solicitar Técnico a Domicilio o Empresa</h2>
+                        <p class="text-sm text-slate-500 mt-1">Completa los datos para generar tu código de seguimiento al instante.</p>
+                    </div>
+
+                    <form id="ticket-form" onsubmit="handleCreateTicket(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Perfil del Cliente *</label>
+                                <select id="form-profile" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-sky-500">
+                                    <option value="Particular">Particular / Domicilio</option>
+                                    <option value="Empresa">Empresa / Autónomo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Modalidad *</label>
+                                <select id="form-modality" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-sky-500">
+                                    <option value="A Domicilio / Oficina">A Domicilio / Oficina</option>
+                                    <option value="Soporte Remoto">Soporte Remoto Inmediato</option>
+                                    <option value="Entrega en Taller">Entrega en Taller</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre / Razón Social *</label>
+                                <input type="text" id="form-name" required placeholder="Ej. Laura Gómez / Logística Norte S.L." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">NIF / CIF (Opcional Factura)</label>
+                                <input type="text" id="form-nif" placeholder="Ej. B12345678 o 12345678Z" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Teléfono de Contacto *</label>
+                                <input type="tel" id="form-phone" required placeholder="Ej. 600 123 456" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dirección / Población *</label>
+                                <input type="text" id="form-address" required placeholder="Calle, número, piso o Polígono" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tipo de Servicio *</label>
+                                <input type="text" id="form-service" required value="Diagnóstico y Reparación PC / Portátil" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Presupuesto Base (€ sin IVA)</label>
+                                <input type="number" id="form-budget" min="0" step="0.01" value="45" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Descripción de la Avería o Necesidad *</label>
+                            <textarea id="form-issue" rows="3" required placeholder="Describe el problema del equipo, red o servidor..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-600/20 flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="send" class="w-4 h-4"></i> Generar Ticket de Asistencia
+                        </button>
+                    </form>
+
+                    <div id="ticket-created-banner" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-bold text-emerald-700 uppercase">Ticket Registrado Correctamente</p>
+                            <p class="text-sm text-slate-700 mt-0.5">Tu código de seguimiento es: <strong id="created-ticket-code" class="text-slate-950 font-mono text-base">TEC-2026-0000</strong></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyLastTicketCode()" class="px-3 py-2 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100">Copiar</button>
+                            <button type="button" onclick="inspectLastCreatedTicket()" class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500">Ver Estado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEGUIMIENTO -->
+        <section id="seguimiento" class="app-view hidden py-12 sm:py-16 bg-slate-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-brand-950 text-white rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Portal del Cliente</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Seguimiento en Tiempo Real</h2>
+                    <p class="text-sm text-slate-400 mt-1">Introduce tu código de orden para consultar el estado técnico y descargar tu factura PDF.</p>
+
+                    <div class="mt-5 flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="tracking-input" value="TEC-2026-1042" placeholder="Ej. TEC-2026-1042" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-4 py-3 text-sm font-mono uppercase text-white focus:outline-none focus:border-sky-400">
+                        <button type="button" onclick="searchTicket()" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="search" class="w-4 h-4"></i> Buscar Orden
+                        </button>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                        <span>Ejemplos rápidos:</span>
+                        <button type="button" onclick="quickTrack('TEC-2026-1042')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono">TEC-2026-1042</button>
+                        <button type="button" onclick="quickTrack('TEC-2026-1089')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono">TEC-2026-1089</button>
+                        <button type="button" onclick="quickTrack('TEC-2026-1105')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono">TEC-2026-1105</button>
+                    </div>
+
+                    <div id="tracking-result" class="mt-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PANEL TÉCNICO (SOLO EMPLEADOS AUTORIZADOS) -->
+        <section id="panel-tecnico" class="app-view hidden py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold mb-2">
+                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Área Interna de Taller y Campo
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Panel de Gestión Técnica</h2>
+                        <p class="text-sm text-slate-500 mt-1">Actualiza diagnósticos, importes, estados de reparación y emite facturas PDF.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                        <button type="button" onclick="filterTechTickets('Todos')" class="tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">Todos</button>
+                        <button type="button" onclick="filterTechTickets('Recibido')" class="tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">Recibido</button>
+                        <button type="button" onclick="filterTechTickets('En Reparación')" class="tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">En Reparación</button>
+                        <button type="button" onclick="filterTechTickets('Finalizado')" class="tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">Finalizado</button>
+                    </div>
+                </div>
+
+                <div id="tech-tickets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 6. GESTIÓN DE CAJA Y CIERRE (SOLO CAJA Y ADMINISTRADOR) -->
+        <section id="caja" class="app-view hidden py-12 sm:py-16 bg-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span id="cash-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">CAJA ABIERTA</span>
+                            <span id="cash-shift-info" class="text-xs text-slate-500 font-medium">Turno activo</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Gestión de Caja y Cierre Diario (Arqueo Z)</h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" id="btn-open-cash" onclick="openOpenCashModal()" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm">
+                            <i data-lucide="unlock" class="w-4 h-4"></i> Abrir Caja
+                        </button>
+                        <button type="button" id="btn-close-cash" onclick="openCloseCashModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm">
+                            <i data-lucide="lock" class="w-4 h-4"></i> Realizar Cierre Z
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPIs Caja -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-400 uppercase">Fondo Inicial</p>
+                        <p id="kpi-initial-fund" class="text-2xl font-extrabold text-slate-900 mt-1">150,00 €</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-emerald-600 uppercase">Cobros Efectivo</p>
+                        <p id="kpi-cash-in" class="text-2xl font-extrabold text-emerald-600 mt-1">0,00 €</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-sky-600 uppercase">Tarjeta / Bizum</p>
+                        <p id="kpi-digital-in" class="text-2xl font-extrabold text-sky-600 mt-1">0,00 €</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-rose-600 uppercase">Salidas / Gastos</p>
+                        <p id="kpi-cash-out" class="text-2xl font-extrabold text-rose-600 mt-1">0,00 €</p>
+                    </div>
+                    <div class="bg-brand-950 text-white p-5 rounded-2xl border border-slate-800 shadow-md">
+                        <p class="text-xs font-bold text-sky-300 uppercase">Efectivo Teórico en Cajón</p>
+                        <p id="kpi-drawer-expected" class="text-2xl font-extrabold text-white mt-1">150,00 €</p>
+                    </div>
+                </div>
+
+                <!-- Movimiento Manual + Libro -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                        <h3 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="plus-square" class="w-4 h-4 text-sky-600"></i> Registrar Movimiento Manual
+                        </h3>
+                        <form id="cash-movement-form" onsubmit="handleManualCashMovement(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tipo</label>
+                                <select id="mov-type" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                                    <option value="IN">Ingreso / Venta Mostrador (+)</option>
+                                    <option value="OUT">Gasto / Compra Repuestos (-)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Concepto *</label>
+                                <input type="text" id="mov-concept" required placeholder="Ej. Cable HDMI / Compra SSD" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Importe (€) *</label>
+                                    <input type="number" id="mov-amount" required min="0.01" step="0.01" placeholder="25.00" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Método</label>
+                                    <select id="mov-method" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                                        <option value="Efectivo">Efectivo</option>
+                                        <option value="Tarjeta">Tarjeta</option>
+                                        <option value="Transferencia">Transferencia</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-all">
+                                Añadir al Libro de Caja
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-base font-extrabold text-slate-900 mb-4">Movimientos del Turno Actual</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-xs font-bold text-slate-400 uppercase">
+                                        <th class="py-2.5 px-2">Hora</th>
+                                        <th class="py-2.5 px-2">Concepto</th>
+                                        <th class="py-2.5 px-2">Método</th>
+                                        <th class="py-2.5 px-2 text-right">Importe</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cash-movements-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Cierres Z -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="history" class="w-4 h-4 text-slate-600"></i> Historial de Cierres Z Realizados
+                    </h3>
+                    <div id="z-history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PANEL DE ADMINISTRADOR (SOLO ADMINISTRADOR) -->
+        <section id="administrador" class="app-view hidden py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="bg-brand-950 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">CONTROL DE PLANTILLA Y ACCESOS</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Panel de Administrador</h2>
+                        <p class="text-sm text-slate-300 mt-1">Crea cuentas para técnicos o encargados de caja, asigna contraseñas y bloquea accesos cuando sea necesario.</p>
+                    </div>
+                    <span id="admin-active-session-badge" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 self-start">
+                        Sesión Activa
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Alta de empleado -->
+                    <div class="lg:col-span-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit">
+                        <h3 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-amber-600"></i> Nuevo Empleado y Contraseña
+                        </h3>
+                        <form id="create-employee-form" onsubmit="handleCreateEmployee(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre Completo *</label>
+                                <input type="text" id="emp-fullname" required placeholder="Ej. Marta Sánchez" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario de Acceso *</label>
+                                <input type="text" id="emp-username" required placeholder="Ej. marta.tech" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white lowercase">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rol y Permisos *</label>
+                                <select id="emp-role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                    <option value="Técnico Especialista">Técnico Especialista (Solo Panel Técnico)</option>
+                                    <option value="Encargado de Caja">Encargado de Caja (Técnico + Caja)</option>
+                                    <option value="Administrador">Administrador (Control Total)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contraseña *</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="emp-password" required placeholder="Mínimo 4 caracteres" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white font-mono">
+                                    <button type="button" onclick="generateRandomEmpPassword()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold" title="Generar contraseña">
+                                        Auto
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-sm transition-all">
+                                Crear Credenciales
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Lista de Empleados -->
+                    <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-base font-extrabold text-slate-900 mb-4">Empleados Registrados en el Sistema</h3>
+                        <div id="employees-list-container" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="no-print bg-brand-950 text-slate-400 border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>&copy; 2026 TechPulse Pro S.L. — Servicio Técnico Informático a Empresas y Domicilios.</p>
+            <p class="text-slate-500">Urgencias 24/7: 900 842 190 • soporte@techpulsepro.es</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: INICIO DE SESIÓN EMPLEADOS ==================== -->
+    <div id="login-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                    <i data-lucide="shield-user" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Acceso Empleados y Admin</h3>
+                    <p class="text-xs text-slate-500">Área protegida del negocio</p>
+                </div>
+            </div>
+
+            <div id="active-user-panel" class="hidden mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                <p class="text-xs font-bold text-emerald-700 uppercase">Sesión Iniciada</p>
+                <p id="active-user-details" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+                <button type="button" onclick="logoutEmployee()" class="mt-3 w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">
+                    Cerrar Sesión (Volver a Modo Cliente)
+                </button>
+            </div>
+
+            <form id="employee-login-form" onsubmit="handleEmployeeLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario</label>
+                    <input type="text" id="login-username" required placeholder="Ej. admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                </div>
+                <p id="login-error-msg" class="hidden text-xs font-bold text-rose-600">Usuario, contraseña incorrectos o cuenta bloqueada.</p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-950 hover:bg-slate-800 text-white font-extrabold text-sm">
+                    Entrar al Sistema
+                </button>
+            </form>
+
+            <div class="mt-4 pt-4 border-t border-slate-200">
+                <p class="text-[11px] font-bold text-slate-400 uppercase mb-2">Acceso Rápido Demo:</p>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillDemoLogin('admin', 'admin123')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Admin (admin)</button>
+                    <button type="button" onclick="fillDemoLogin('caja1', 'caja2026')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Caja (caja1)</button>
+                    <button type="button" onclick="fillDemoLogin('tecnico1', 'tech2026')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">Técnico (tecnico1)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: COBRO DE TICKET EN CAJA ==================== -->
+    <div id="pay-ticket-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">Cobrar Ticket en Caja</h3>
+            <p id="pay-modal-subtitle" class="text-xs text-slate-500 mt-1"></p>
+
+            <div class="mt-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Importe Total con IVA (21%)</label>
+                    <input type="number" id="pay-modal-amount" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Método de Pago</label>
+                    <select id="pay-modal-method" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Tarjeta">Tarjeta TPV</option>
+                        <option value="Transferencia">Transferencia / Bizum</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button type="button" onclick="closePayTicketModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Cancelar</button>
+                <button type="button" onclick="confirmTicketPayment()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">Confirmar Cobro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CIERRE DE CAJA (ARQUEO Z) ==================== -->
+    <div id="close-cash-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">Cierre de Caja (Arqueo Z)</h3>
+            <p class="text-xs text-slate-500 mt-1">Introduce el efectivo real contado en el cajón para cuadrar el turno.</p>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-100 flex justify-between items-center">
+                <span class="text-xs font-bold text-slate-600">Efectivo Teórico Esperado:</span>
+                <span id="z-modal-expected" class="text-base font-extrabold text-slate-900">0,00 €</span>
+            </div>
+
+            <div class="mt-3">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Efectivo Real Contado (€) *</label>
+                <input type="number" id="z-modal-counted" step="0.01" oninput="updateZDiscrepancyPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold">
+            </div>
+
+            <div class="mt-3 flex justify-between text-xs font-bold">
+                <span>Descuadre:</span>
+                <span id="z-modal-diff" class="text-emerald-600">0,00 € (Cuadrado)</span>
+            </div>
+
+            <div class="mt-3">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Observaciones de Cierre</label>
+                <input type="text" id="z-modal-notes" placeholder="Opcional..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button type="button" onclick="closeCloseCashModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Cancelar</button>
+                <button type="button" onclick="confirmCloseCash()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs">Cerrar Turno y Guardar Z</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: APERTURA DE CAJA ==================== -->
+    <div id="open-cash-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">Abrir Nuevo Turno de Caja</h3>
+            <div class="mt-4">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fondo Inicial en Efectivo (€)</label>
+                <input type="number" id="open-cash-fund" value="150.00" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold">
+            </div>
+            <div class="mt-6 flex justify-end gap-2">
+                <button type="button" onclick="closeOpenCashModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Cancelar</button>
+                <button type="button" onclick="confirmOpenCash()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">Abrir Caja</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FACTURA / PARTE PDF ==================== -->
+    <div id="invoice-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="no-print bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <span class="text-sm font-extrabold flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 text-sky-400"></i> Vista Previa Factura / Parte PDF
+                </span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Guardar PDF / Imprimir
+                    </button>
+                    <button type="button" onclick="closeInvoiceModal()" class="p-2 rounded-lg text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido imprimible en PDF -->
+            <div id="print-area" class="p-6 sm:p-8 text-slate-900 space-y-6 bg-white"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICACIÓN -->
+    <div id="toast-notification" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0"></i>
+        <span id="toast-message">Notificación</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // --- DATOS INICIALES ---
+        const DEFAULT_TICKETS = [
+            {
+                id: 'TEC-2026-1042',
+                profile: 'Empresa',
+                modality: 'A Domicilio / Oficina',
+                name: 'Asesoría Fiscal Méndez S.L.',
+                nif: 'B87654321',
+                phone: '914 552 810',
+                address: 'Av. de la Castellana 114, Madrid',
+                service: 'Mantenimiento Servidor / NAS / Firewall',
+                issue: 'Fallo de sincronización RAID en NAS Synology y caída de VPN de teletrabajo.',
+                budget: 140.00,
+                status: 'En Reparación',
+                techNote: 'Reconstruyendo volumen RAID 5 y actualizando certificados VPN. Operativo al 90%.',
+                paid: false,
+                paymentMethod: '',
+                createdAt: '03/12/2026'
+            },
+            {
+                id: 'TEC-2026-1089',
+                profile: 'Particular',
+                modality: 'A Domicilio / Oficina',
+                name: 'Carlos Navarro',
+                nif: '45892310K',
+                phone: '622 910 344',
+                address: 'C/ Mayor 28, 3ºB, Valencia',
+                service: 'Diagnóstico y Reparación PC / Portátil',
+                issue: 'Portátil Lenovo no arranca tras actualización y hace ruido el ventilador.',
+                budget: 65.00,
+                status: 'Finalizado',
+                techNote: 'Limpieza térmica completa, pasta nueva y reparación del gestor de arranque Windows 11.',
+                paid: true,
+                paymentMethod: 'Tarjeta',
+                createdAt: '03/12/2026'
+            },
+            {
+                id: 'TEC-2026-1105',
+                profile: 'Empresa',
+                modality: 'Soporte Remoto',
+                name: 'Clínica Dental Sonrisa',
+                nif: 'B98112233',
+                phone: '932 108 774',
+                address: 'Ronda Universitat 19, Barcelona',
+                service: 'Limpieza Virus, Optimización y Backup',
+                issue: 'Configuración de copias automáticas cifradas en nube para historial clínico.',
+                budget: 95.00,
+                status: 'Recibido',
+                techNote: 'Pendiente de conexión remota programada a las 16:30h.',
+                paid: false,
+                paymentMethod: '',
+                createdAt: '03/12/2026'
+            }
+        ];
+
+        const DEFAULT_CASH_STATE = {
+            isOpen: true,
+            openedAt: '03/12/2026 09:00',
+            initialFund: 150.00,
+            movements: [
+                {
+                    id: 'MOV-1',
+                    time: '10:35',
+                    type: 'IN',
+                    concept: 'Cobro Ticket TEC-2026-1089 (IVA incl.)',
+                    method: 'Tarjeta',
+                    amount: 78.65
+                }
+            ],
+            zHistory: [
+                {
+                    id: 'Z-2026-001',
+                    closedAt: '02/12/2026 20:15',
+                    initialFund: 150.00,
+                    totalCashIn: 185.00,
+                    totalDigitalIn: 310.50,
+                    totalOut: 24.00,
+                    expectedDrawer: 311.00,
+                    countedDrawer: 311.00,
+                    diff: 0,
+                    notes: 'Turno sin incidencias'
+                }
+            ]
+        };
+
+        const DEFAULT_EMPLOYEES = [
+            {
+                id: 'EMP-1',
+                fullName: 'Dirección General',
+                username: 'admin',
+                password: '123',
+                role: 'Administrador',
+                active: true,
+                lastLogin: 'Hoy'
+            },
+            {
+                id: 'EMP-2',
+                fullName: 'Elena Ruiz (Caja)',
+                username: 'caja1',
+                password: '123',
+                role: 'Encargado de Caja',
+                active: true,
+                lastLogin: 'Hoy'
+            },
+            {
+                id: 'EMP-3',
+                fullName: 'Javier Ortega (SAT)',
+                username: 'tecnico1',
+                password: '123',
+                role: 'Técnico Especialista',
+                active: true,
+                lastLogin: 'Ayer'
+            }
+        ];
+
+        let tickets = [];
+        let cashState = null;
+        let employees = [];
+        let currentUser = null;
+        let currentTechFilter = 'Todos';
+        let calcProfile = 'Particular';
+        let pendingPayTicketId = null;
+        let lastCreatedTicketId = null;
+
+        // --- ARRANQUE ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateSessionUI();
+            navigateTo('inicio');
+            renderTechTickets();
+            renderCashDashboard();
+            renderEmployeesList();
+            searchTicket();
+            updateCalculator();
+            if (window.lucide) lucide.createIcons();
+        });
+
+        function loadState() {
+            try {
+                const st = localStorage.getItem('tp_tickets_v3');
+                tickets = st ? JSON.parse(st) : JSON.parse(JSON.stringify(DEFAULT_TICKETS));
+
+                const sc = localStorage.getItem('tp_cash_v3');
+                cashState = sc ? JSON.parse(sc) : JSON.parse(JSON.stringify(DEFAULT_CASH_STATE));
+
+                const se = localStorage.getItem('tp_emp_v3');
+                employees = se ? JSON.parse(se) : JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+
+                const su = sessionStorage.getItem('tp_session_v3');
+                currentUser = su ? JSON.parse(su) : null;
+            } catch (e) {
+                tickets = JSON.parse(JSON.stringify(DEFAULT_TICKETS));
+                cashState = JSON.parse(JSON.stringify(DEFAULT_CASH_STATE));
+                employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+                currentUser = null;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('tp_tickets_v3', JSON.stringify(tickets));
+                localStorage.setItem('tp_cash_v3', JSON.stringify(cashState));
+                localStorage.setItem('tp_emp_v3', JSON.stringify(employees));
+                if (currentUser) {
+                    sessionStorage.setItem('tp_session_v3', JSON.stringify(currentUser));
+                } else {
+                    sessionStorage.removeItem('tp_session_v3');
+                }
+            } catch (e) {}
+        }
+
+        // --- NAVEGACIÓN POR VISTAS SEPARADAS Y CONTROL DE PERMISOS ---
+        function canAccessSection(sectionId) {
+            const publicSections = ['inicio', 'servicios', 'solicitar', 'seguimiento'];
+            if (publicSections.includes(sectionId)) return true;
+            if (!currentUser) return false;
+
+            if (currentUser.role === 'Administrador') return true;
+            if (currentUser.role === 'Encargado de Caja') {
+                return sectionId === 'panel-tecnico' || sectionId === 'caja';
+            }
+            if (currentUser.role === 'Técnico Especialista') {
+                return sectionId === 'panel-tecnico';
+            }
+            return false;
+        }
+
+        function navigateTo(sectionId) {
+            if (!canAccessSection(sectionId)) {
+                showToast('Acceso protegido. Inicia sesión con un perfil autorizado.');
+                openLoginModal();
+                return;
+            }
+
+            document.querySelectorAll('.app-view').forEach(el => {
+                if (el.id === sectionId) {
+                    el.classList.remove('hidden');
+                    el.classList.add('fade-in');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.nav-tab-item').forEach(link => {
+                if (link.dataset.nav === sectionId) {
+                    link.classList.add('bg-white/15', 'text-white', 'font-bold');
+                } else {
+                    link.classList.remove('bg-white/15', 'text-white', 'font-bold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // --- SESIÓN Y ADMINISTRADOR ---
+        function openLoginModal() {
+            const activePanel = document.getElementById('active-user-panel');
+            const activeDetails = document.getElementById('active-user-details');
+            if (currentUser) {
+                activePanel.classList.remove('hidden');
+                activeDetails.textContent = `${currentUser.fullName} — ${currentUser.role}`;
+            } else {
+                activePanel.classList.add('hidden');
+            }
+            document.getElementById('login-error-msg').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function fillDemoLogin(u, p) {
+            // Busca la contraseña actual por si el admin la cambió
+            const emp = employees.find(e => e.username === u);
+            document.getElementById('login-username').value = u;
+            document.getElementById('login-password').value = emp ? emp.password : p;
+        }
+
+        function handleEmployeeLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim().toLowerCase();
+            const p = document.getElementById('login-password').value.trim();
+
+            const found = employees.find(emp => emp.username.toLowerCase() === u && emp.password === p && emp.active);
+            if (!found) {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+                return;
+            }
+
+            found.lastLogin = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            currentUser = found;
+            saveState();
+            updateSessionUI();
+            renderEmployeesList();
+            closeLoginModal();
+            document.getElementById('employee-login-form').reset();
+
+            if (found.role === 'Administrador') navigateTo('administrador');
+            else if (found.role === 'Encargado de Caja') navigateTo('caja');
+            else navigateTo('panel-tecnico');
+
+            showToast(`Bienvenido, ${found.fullName} (${found.role})`);
+        }
+
+        function logoutEmployee() {
+            currentUser = null;
+            saveState();
+            updateSessionUI();
+            closeLoginModal();
+            navigateTo('inicio');
+            showToast('Sesión cerrada. Modo cliente activo.');
+        }
+
+        function updateSessionUI() {
+            const label = document.getElementById('nav-user-label');
+            const badge = document.getElementById('admin-active-session-badge');
+
+            const showTec = canAccessSection('panel-tecnico');
+            const showCaja = canAccessSection('caja');
+            const showAdmin = canAccessSection('administrador');
+
+            ['nav-link-tecnico', 'mobile-link-tecnico'].forEach(id => document.getElementById(id).classList.toggle('hidden', !showTec));
+            ['nav-link-caja', 'mobile-link-caja'].forEach(id => document.getElementById(id).classList.toggle('hidden', !showCaja));
+            ['nav-link-admin', 'mobile-link-admin'].forEach(id => document.getElementById(id).classList.toggle('hidden', !showAdmin));
+
+            if (currentUser) {
+                label.textContent = `${currentUser.username} (${currentUser.role.split(' ')[0]})`;
+                if (badge) badge.textContent = `Sesión: ${currentUser.fullName} (${currentUser.role})`;
+            } else {
+                label.textContent = 'Acceso Empleados';
+            }
+        }
+
+        function generateRandomEmpPassword() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let pass = 'TP-';
+            for (let i = 0; i < 5; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('emp-password').value = pass;
+        }
+
+        function handleCreateEmployee(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('emp-fullname').value.trim();
+            const username = document.getElementById('emp-username').value.trim().toLowerCase();
+            const role = document.getElementById('emp-role').value;
+            const password = document.getElementById('emp-password').value.trim();
+
+            if (employees.some(emp => emp.username.toLowerCase() === username)) {
+                showToast('Ese nombre de usuario ya existe.');
+                return;
+            }
+
+            employees.push({
+                id: 'EMP-' + Date.now(),
+                fullName,
+                username,
+                password,
+                role,
+                active: true,
+                lastLogin: 'Nunca'
+            });
+
+            saveState();
+            renderEmployeesList();
+            document.getElementById('create-employee-form').reset();
+            showToast(`Empleado ${fullName} creado correctamente.`);
+        }
+
+        function updateEmployeePassword(empId) {
+            const input = document.getElementById(`pass-input-${empId}`);
+            if (!input || !input.value.trim()) return;
+            const emp = employees.find(x => x.id === empId);
+            if (emp) {
+                emp.password = input.value.trim();
+                saveState();
+                showToast(`Contraseña actualizada para ${emp.username}.`);
+            }
+        }
+
+        function toggleEmployeeActive(empId) {
+            const emp = employees.find(x => x.id === empId);
+            if (!emp) return;
+            if (emp.username === 'admin') {
+                showToast('El administrador principal no puede bloquearse.');
+                return;
+            }
+            emp.active = !emp.active;
+            saveState();
+            renderEmployeesList();
+            showToast(`Estado de ${emp.username}: ${emp.active ? 'Activo' : 'Bloqueado'}.`);
+        }
+
+        function renderEmployeesList() {
+            const container = document.getElementById('employees-list-container');
+            if (!container) return;
+
+            container.innerHTML = employees.map(emp => `
+                <div class="p-4 rounded-xl border ${emp.active ? 'border-slate-200 bg-slate-50/70' : 'border-rose-200 bg-rose-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-slate-900 text-sm">${emp.fullName}</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${emp.active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${emp.active ? 'Activo' : 'Bloqueado'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Usuario: <strong class="font-mono text-slate-800">${emp.username}</strong> • Rol: <strong>${emp.role}</strong></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="pass-input-${emp.id}" value="${emp.password}" class="w-28 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" title="Contraseña">
+                        <button type="button" onclick="updateEmployeePassword('${emp.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">Guardar Clave</button>
+                        <button type="button" onclick="toggleEmployeeActive('${emp.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100">
+                            ${emp.active ? 'Bloquear' : 'Activar'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CALCULADORA Y CATÁLOGO ---
+        function setCalcProfile(profile) {
+            calcProfile = profile;
+            const btnP = document.getElementById('calc-btn-part');
+            const btnE = document.getElementById('calc-btn-emp');
+            if (profile === 'Particular') {
+                btnP.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition-all';
+                btnE.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+            } else {
+                btnE.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition-all';
+                btnP.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+            }
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const base = parseFloat(document.getElementById('calc-service').value) || 0;
+            const mod = parseFloat(document.getElementById('calc-modality').value) || 0;
+            const urg = parseFloat(document.getElementById('calc-urgency').value) || 0;
+            const total = base + mod + urg;
+            document.getElementById('calc-total-price').textContent = formatEuro(total);
+        }
+
+        function applyCalculatorToForm() {
+            const sel = document.getElementById('calc-service');
+            const text = sel.options[sel.selectedIndex].text.split('(')[0].trim();
+            const base = parseFloat(sel.value) + parseFloat(document.getElementById('calc-modality').value) + parseFloat(document.getElementById('calc-urgency').value);
+
+            document.getElementById('form-profile').value = calcProfile;
+            document.getElementById('form-service').value = text;
+            document.getElementById('form-budget').value = base;
+            navigateTo('solicitar');
+        }
+
+        function switchCatalogTab(tab) {
+            const isPart = tab === 'particulares';
+            document.getElementById('catalog-particulares').classList.toggle('hidden', !isPart);
+            document.getElementById('catalog-empresas').classList.toggle('hidden', isPart);
+
+            document.getElementById('tab-particulares').className = isPart
+                ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all'
+                : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+
+            document.getElementById('tab-empresas').className = !isPart
+                ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all'
+                : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+        }
+
+        function quickSelectService(profile, service, price) {
+            document.getElementById('form-profile').value = profile;
+            document.getElementById('form-service').value = service;
+            document.getElementById('form-budget').value = price;
+            navigateTo('solicitar');
+        }
+
+        // --- TICKETS Y SEGUIMIENTO ---
+        function handleCreateTicket(e) {
+            e.preventDefault();
+            const randomNum = Math.floor(1200 + Math.random() * 8700);
+            const code = `TEC-2026-${randomNum}`;
+
+            const newTicket = {
+                id: code,
+                profile: document.getElementById('form-profile').value,
+                modality: document.getElementById('form-modality').value,
+                name: document.getElementById('form-name').value.trim(),
+                nif: document.getElementById('form-nif').value.trim() || 'No facilitado',
+                phone: document.getElementById('form-phone').value.trim(),
+                address: document.getElementById('form-address').value.trim(),
+                service: document.getElementById('form-service').value.trim(),
+                issue: document.getElementById('form-issue').value.trim(),
+                budget: parseFloat(document.getElementById('form-budget').value) || 45,
+                status: 'Recibido',
+                techNote: 'Parte recibido en central. Asignando técnico especialista.',
+                paid: false,
+                paymentMethod: '',
+                createdAt: new Date().toLocaleDateString('es-ES')
+            };
+
+            tickets.unshift(newTicket);
+            lastCreatedTicketId = code;
+            saveState();
+            renderTechTickets();
+
+            document.getElementById('created-ticket-code').textContent = code;
+            document.getElementById('ticket-created-banner').classList.remove('hidden');
+            document.getElementById('ticket-form').reset();
+            showToast(`Ticket ${code} creado con éxito.`);
+        }
+
+        function copyLastTicketCode() {
+            if (!lastCreatedTicketId) return;
+            const temp = document.createElement('input');
+            temp.value = lastCreatedTicketId;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Código ${lastCreatedTicketId} copiado.`);
+        }
+
+        function inspectLastCreatedTicket() {
+            if (!lastCreatedTicketId) return;
+            navigateTo('seguimiento');
+            quickTrack(lastCreatedTicketId);
+        }
+
+        function quickTrack(code) {
+            document.getElementById('tracking-input').value = code;
+            searchTicket();
+        }
+
+        function searchTicket() {
+            const code = document.getElementById('tracking-input').value.trim().toUpperCase();
+            const container = document.getElementById('tracking-result');
+            const t = tickets.find(item => item.id.toUpperCase() === code);
+
+            if (!t) {
+                container.innerHTML = `<div class="p-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-sm">No se encontró ningún parte con el código <strong>${code}</strong>.</div>`;
+                return;
+            }
+
+            const totalWithVat = t.budget * 1.21;
+            container.innerHTML = `
+                <div class="p-5 rounded-xl bg-slate-900 border border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="font-mono text-xs text-sky-400 font-bold">${t.id} • ${t.profile}</span>
+                            <h3 class="text-lg font-extrabold text-white">${t.service}</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${getStatusBadgeClass(t.status)}">${t.status}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                        <p><strong class="text-slate-400">Cliente:</strong> ${t.name}</p>
+                        <p><strong class="text-slate-400">Modalidad:</strong> ${t.modality}</p>
+                        <p><strong class="text-slate-400">Base Imponible:</strong> ${formatEuro(t.budget)}</p>
+                        <p><strong class="text-slate-400">Total con IVA (21%):</strong> <span class="text-sky-400 font-bold">${formatEuro(totalWithVat)}</span> (${t.paid ? 'Pagado' : 'Pendiente'})</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                        <p class="font-bold text-sky-400 uppercase mb-1">Informe Técnico:</p>
+                        <p>${t.techNote}</p>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="openInvoiceModal('${t.id}')" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4"></i> Descargar Factura / Parte PDF
+                        </button>
+                    </div>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function getStatusBadgeClass(status) {
+            if (status === 'Finalizado') return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            if (status === 'En Reparación') return 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            return 'bg-sky-500/20 text-sky-300 border border-sky-500/30';
+        }
+
+        // --- PANEL TÉCNICO ---
+        function filterTechTickets(filter) {
+            currentTechFilter = filter;
+            document.querySelectorAll('.tech-filter-btn').forEach(btn => {
+                btn.className = btn.textContent.trim() === filter
+                    ? 'tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm'
+                    : 'tech-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+            });
+            renderTechTickets();
+        }
+
+        function renderTechTickets() {
+            const grid = document.getElementById('tech-tickets-grid');
+            if (!grid) return;
+
+            const filtered = currentTechFilter === 'Todos'
+                ? tickets
+                : tickets.filter(t => t.status === currentTechFilter);
+
+            grid.innerHTML = filtered.map(t => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-extrabold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">${t.id}</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${t.paid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                                ${t.paid ? 'Pagado (' + t.paymentMethod + ')' : 'Pendiente Cobro'}
+                            </span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-base">${t.name}</h3>
+                        <p class="text-xs text-slate-500">${t.profile} • ${t.modality} • Tel: ${t.phone}</p>
+                        <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${t.issue}</p>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Estado</label>
+                                <select id="status-${t.id}" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white">
+                                    <option value="Recibido" ${t.status === 'Recibido' ? 'selected' : ''}>Recibido</option>
+                                    <option value="En Reparación" ${t.status === 'En Reparación' ? 'selected' : ''}>En Reparación</option>
+                                    <option value="Finalizado" ${t.status === 'Finalizado' ? 'selected' : ''}>Finalizado</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Base (€)</label>
+                                <input type="number" id="budget-${t.id}" value="${t.budget}" step="0.01" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nota Técnica</label>
+                            <textarea id="note-${t.id}" rows="2" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">${t.techNote}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+                        <button type="button" onclick="saveTechTicketChanges('${t.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+                            Guardar Parte
+                        </button>
+                        <button type="button" onclick="openInvoiceModal('${t.id}')" class="py-2 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs">
+                            PDF
+                        </button>
+                        ${!t.paid ? `
+                            <button type="button" onclick="openPayTicketModal('${t.id}')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">
+                                Cobrar
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveTechTicketChanges(id) {
+            const t = tickets.find(x => x.id === id);
+            if (!t) return;
+            t.status = document.getElementById(`status-${id}`).value;
+            t.budget = parseFloat(document.getElementById(`budget-${id}`).value) || 0;
+            t.techNote = document.getElementById(`note-${id}`).value.trim();
+            saveState();
+            renderTechTickets();
+            searchTicket();
+            showToast(`Orden ${id} actualizada.`);
+        }
+
+        // --- FACTURA PDF ---
+        function openInvoiceModal(ticketId) {
+            const t = tickets.find(x => x.id === ticketId);
+            if (!t) return;
+
+            const base = Number(t.budget) || 0;
+            const vat = base * 0.21;
+            const total = base + vat;
+
+            document.getElementById('print-area').innerHTML = `
+                <div class="flex justify-between items-start border-b-2 border-slate-900 pb-5">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-950">TechPulse<span class="text-sky-600">Pro</span></h2>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Soporte IT &amp; Sistemas • Empresas y Domicilios</p>
+                        <p class="text-xs text-slate-600 mt-2">TechPulse Pro S.L. • CIF: B-99441122</p>
+                        <p class="text-xs text-slate-600">Parque Tecnológico Edif. B • 900 842 190</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="px-3 py-1 rounded bg-slate-900 text-white text-xs font-extrabold uppercase">Factura / Parte Técnico</span>
+                        <p class="text-sm font-mono font-bold mt-2">Nº: ${t.id}</p>
+                        <p class="text-xs text-slate-500">Fecha: ${t.createdAt}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                        <p class="font-bold uppercase text-slate-400 mb-1">Datos del Cliente</p>
+                        <p class="font-extrabold text-sm text-slate-900">${t.name}</p>
+                        <p class="text-slate-600">NIF/CIF: ${t.nif}</p>
+                        <p class="text-slate-600">${t.address}</p>
+                        <p class="text-slate-600">Tel: ${t.phone}</p>
+                    </div>
+                    <div>
+                        <p class="font-bold uppercase text-slate-400 mb-1">Detalles de Asistencia</p>
+                        <p class="text-slate-700"><strong>Perfil:</strong> ${t.profile}</p>
+                        <p class="text-slate-700"><strong>Modalidad:</strong> ${t.modality}</p>
+                        <p class="text-slate-700"><strong>Estado:</strong> ${t.status}</p>
+                        <p class="text-slate-700"><strong>Pago:</strong> ${t.paid ? 'Pagado (' + t.paymentMethod + ')' : 'Pendiente de pago'}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b-2 border-slate-300 text-slate-500 uppercase">
+                                <th class="py-2">Concepto / Intervención Técnica</th>
+                                <th class="py-2 text-right">Base Imponible</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="py-3 pr-4">
+                                    <p class="font-bold text-slate-900">${t.service}</p>
+                                    <p class="text-slate-600 mt-1">Avería reportada: ${t.issue}</p>
+                                    <p class="text-slate-700 mt-1"><strong>Resolución:</strong> ${t.techNote}</p>
+                                </td>
+                                <td class="py-3 text-right font-bold text-slate-900 align-top">${formatEuro(base)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-end">
+                    <div class="w-64 space-y-1.5 text-xs border-t-2 border-slate-900 pt-3">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Base Imponible:</span>
+                            <span class="font-bold">${formatEuro(base)}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>IVA (21%):</span>
+                            <span class="font-bold">${formatEuro(vat)}</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-slate-950 pt-1 border-t border-slate-200">
+                            <span>TOTAL:</span>
+                            <span>${formatEuro(total)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 text-[11px] text-slate-500 text-center">
+                    Garantía de 6 meses en reparaciones y mano de obra conforme a la normativa vigente.
+                </div>
+            `;
+
+            document.getElementById('invoice-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoice-modal').classList.add('hidden');
+        }
+
+        // --- CAJA Y CIERRE Z ---
+        function openPayTicketModal(ticketId) {
+            if (!canAccessSection('caja')) {
+                showToast('Solo el Encargado de Caja o Administrador puede cobrar tickets.');
+                return;
+            }
+            if (!cashState.isOpen) {
+                showToast('Debes abrir la caja antes de cobrar.');
+                return;
+            }
+            const t = tickets.find(x => x.id === ticketId);
+            if (!t) return;
+            pendingPayTicketId = ticketId;
+            const totalWithVat = (t.budget * 1.21).toFixed(2);
+            document.getElementById('pay-modal-subtitle').textContent = `${t.id} • ${t.name}`;
+            document.getElementById('pay-modal-amount').value = totalWithVat;
+            document.getElementById('pay-ticket-modal').classList.remove('hidden');
+        }
+
+        function closePayTicketModal() {
+            pendingPayTicketId = null;
+            document.getElementById('pay-ticket-modal').classList.add('hidden');
+        }
+
+        function confirmTicketPayment() {
+            if (!pendingPayTicketId) return;
+            const t = tickets.find(x => x.id === pendingPayTicketId);
+            const amount = parseFloat(document.getElementById('pay-modal-amount').value) || 0;
+            const method = document.getElementById('pay-modal-method').value;
+
+            if (t && amount > 0) {
+                t.paid = true;
+                t.paymentMethod = method;
+                cashState.movements.unshift({
+                    id: 'MOV-' + Date.now(),
+                    time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+                    type: 'IN',
+                    concept: `Cobro Ticket ${t.id} - ${t.name}`,
+                    method,
+                    amount
+                });
+                saveState();
+                renderTechTickets();
+                renderCashDashboard();
+                showToast(`Cobro de ${formatEuro(amount)} registrado en caja.`);
+            }
+            closePayTicketModal();
+        }
+
+        function handleManualCashMovement(e) {
+            e.preventDefault();
+            if (!cashState.isOpen) {
+                showToast('La caja está cerrada. Ábrela primero.');
+                return;
+            }
+            const type = document.getElementById('mov-type').value;
+            const concept = document.getElementById('mov-concept').value.trim();
+            const amount = parseFloat(document.getElementById('mov-amount').value) || 0;
+            const method = document.getElementById('mov-method').value;
+
+            cashState.movements.unshift({
+                id: 'MOV-' + Date.now(),
+                time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+                type,
+                concept,
+                method,
+                amount
+            });
+
+            saveState();
+            renderCashDashboard();
+            document.getElementById('cash-movement-form').reset();
+            showToast('Movimiento registrado en caja.');
+        }
+
+        function getCashTotals() {
+            let cashIn = 0;
+            let digitalIn = 0;
+            let cashOut = 0;
+
+            cashState.movements.forEach(m => {
+                if (m.type === 'IN') {
+                    if (m.method === 'Efectivo') cashIn += m.amount;
+                    else digitalIn += m.amount;
+                } else {
+                    cashOut += m.amount;
+                }
+            });
+
+            const expectedDrawer = cashState.initialFund + cashIn - cashOut;
+            return { cashIn, digitalIn, cashOut, expectedDrawer };
+        }
+
+        function renderCashDashboard() {
+            const { cashIn, digitalIn, cashOut, expectedDrawer } = getCashTotals();
+
+            document.getElementById('kpi-initial-fund').textContent = formatEuro(cashState.initialFund);
+            document.getElementById('kpi-cash-in').textContent = formatEuro(cashIn);
+            document.getElementById('kpi-digital-in').textContent = formatEuro(digitalIn);
+            document.getElementById('kpi-cash-out').textContent = formatEuro(cashOut);
+            document.getElementById('kpi-drawer-expected').textContent = formatEuro(expectedDrawer);
+
+            const pill = document.getElementById('cash-status-pill');
+            const info = document.getElementById('cash-shift-info');
+            const btnOpen = document.getElementById('btn-open-cash');
+            const btnClose = document.getElementById('btn-close-cash');
+
+            if (cashState.isOpen) {
+                pill.textContent = 'CAJA ABIERTA';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+                info.textContent = `Apertura: ${cashState.openedAt}`;
+                btnOpen.classList.add('hidden');
+                btnClose.classList.remove('hidden');
+            } else {
+                pill.textContent = 'CAJA CERRADA';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300';
+                info.textContent = 'Sin turno activo';
+                btnOpen.classList.remove('hidden');
+                btnClose.classList.add('hidden');
+            }
+
+            const tbody = document.getElementById('cash-movements-tbody');
+            tbody.innerHTML = cashState.movements.length
+                ? cashState.movements.map(m => `
+                    <tr>
+                        <td class="py-2.5 px-2 text-xs text-slate-500 font-mono">${m.time}</td>
+                        <td class="py-2.5 px-2 text-xs font-semibold text-slate-800">${m.concept}</td>
+                        <td class="py-2.5 px-2 text-xs text-slate-500">${m.method}</td>
+                        <td class="py-2.5 px-2 text-xs font-extrabold text-right ${m.type === 'IN' ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${m.type === 'IN' ? '+' : '-'}${formatEuro(m.amount)}
+                        </td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">No hay movimientos registrados en este turno.</td></tr>`;
+
+            const zList = document.getElementById('z-history-list');
+            zList.innerHTML = cashState.zHistory.map(z => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5 text-xs">
+                    <div class="flex justify-between font-extrabold text-slate-900">
+                        <span>${z.id}</span>
+                        <span>${z.closedAt}</span>
+                    </div>
+                    <p class="text-slate-600">Efectivo contado: <strong>${formatEuro(z.countedDrawer)}</strong> (Teórico: ${formatEuro(z.expectedDrawer)})</p>
+                    <p class="text-slate-600">Tarjeta/Banco: <strong>${formatEuro(z.totalDigitalIn)}</strong></p>
+                    <p class="font-bold ${z.diff === 0 ? 'text-emerald-600' : 'text-amber-600'}">Descuadre: ${formatEuro(z.diff)}</p>
+                </div>
+            `).join('');
+        }
+
+        function openCloseCashModal() {
+            const { expectedDrawer } = getCashTotals();
+            document.getElementById('z-modal-expected').textContent = formatEuro(expectedDrawer);
+            document.getElementById('z-modal-counted').value = expectedDrawer.toFixed(2);
+            updateZDiscrepancyPreview();
+            document.getElementById('close-cash-modal').classList.remove('hidden');
+        }
+
+        function closeCloseCashModal() {
+            document.getElementById('close-cash-modal').classList.add('hidden');
+        }
+
+        function updateZDiscrepancyPreview() {
+            const { expectedDrawer } = getCashTotals();
+            const counted = parseFloat(document.getElementById('z-modal-counted').value) || 0;
+            const diff = counted - expectedDrawer;
+            const el = document.getElementById('z-modal-diff');
+            el.textContent = `${formatEuro(diff)} ${Math.abs(diff) < 0.01 ? '(Cuadrado)' : '(Descuadre)'}`;
+            el.className = Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600';
+        }
+
+        function confirmCloseCash() {
+            const { cashIn, digitalIn, cashOut, expectedDrawer } = getCashTotals();
+            const counted = parseFloat(document.getElementById('z-modal-counted').value) || 0;
+            const diff = counted - expectedDrawer;
+            const notes = document.getElementById('z-modal-notes').value.trim();
+
+            cashState.zHistory.unshift({
+                id: 'Z-2026-' + String(cashState.zHistory.length + 1).padStart(3, '0'),
+                closedAt: new Date().toLocaleDateString('es-ES') + ' ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+                initialFund: cashState.initialFund,
+                totalCashIn: cashIn,
+                totalDigitalIn: digitalIn,
+                totalOut: cashOut,
+                expectedDrawer,
+                countedDrawer: counted,
+                diff,
+                notes
+            });
+
+            cashState.isOpen = false;
+            cashState.movements = [];
+            saveState();
+            renderCashDashboard();
+            closeCloseCashModal();
+            showToast('Cierre Z guardado correctamente.');
+        }
+
+        function openOpenCashModal() {
+            document.getElementById('open-cash-modal').classList.remove('hidden');
+        }
+        function closeOpenCashModal() {
+            document.getElementById('open-cash-modal').classList.add('hidden');
+        }
+        function confirmOpenCash() {
+            const fund = parseFloat(document.getElementById('open-cash-fund').value) || 0;
+            cashState.isOpen = true;
+            cashState.initialFund = fund;
+            cashState.openedAt = new Date().toLocaleDateString('es-ES') + ' ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            cashState.movements = [];
+            saveState();
+            renderCashDashboard();
+            closeOpenCashModal();
+            showToast(`Caja abierta con ${formatEuro(fund)}.`);
+        }
+
+        // --- UTILIDADES ---
+        function formatEuro(val) {
+            return Number(val || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+    </script>
+</body>
+</html>
